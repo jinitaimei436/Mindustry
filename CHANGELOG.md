@@ -3,6 +3,30 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v4.0.2 — 2026-11-29（Ground Zero 与区块发射逻辑重构）
+
+### 变更
+
+| 模块 | 说明 |
+|---|---|
+| 教程清理 | `HintsFragment` 精简 Gro除非零（Ground Zero）教程提示（−62）+ `SectorPresets` 调整 |
+| 发射规则 | 编号区块的发射规则简化；区块间发射增加**距离邻近**限制 |
+| 生成器 | `SerpuloPlanetGenerator`、`PlanetGenerator`、`FileMapGenerator` 调整（+23/−14 等） |
+| 多人协作 | `MultiSectorCoordinator` 增加 7 行同步逻辑 |
+| UI | `PlanetDialog` 发射交互精简（+27/−77）、`ResearchDialog` 微调 |
+| 核心 | `Control` / `Logic` 发射路径调整 |
+| 开发工具 | `DevToolsModBundler` 内嵌 mod 更新 |
+
+### 未合并内容
+
+- `_DEV_ONLY_DELETE_BEFORE_RELEASE/`（开发期专用）
+
+### 复核
+
+| 检查项 | 结果 |
+|---|---|
+| 历史修复保留（`fAggOuter` / `tierOkFinal` / `margin(8f)`） | ✅ 均在 |
+| 接口静态方法 / short 装箱 | ✅ 无 |
 ## v4.0.1 — 2026-11-29（性能优化）
 
 ### 变更
