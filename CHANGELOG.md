@@ -3,6 +3,26 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v4.0.1 — 2026-11-29（性能优化）
+
+### 变更
+
+| 模块 | 说明 |
+|---|---|
+| 星球渲染预热 | `PlanetDialog` 增加 FBO/shader 预热，减少首次打开的卡顿（+72/−40） |
+| 物流性能 | `SectorConveyorManager` 改用建筑列表遍历，替代全图 tile 扫描（+41/−16） |
+| 开发工具 | `DevToolsModBundler` 内嵌 mod 版本更新、Rhino 环境绑定改进 |
+
+### 未合并内容
+
+- `_DEV_ONLY_DELETE_BEFORE_RELEASE/`（开发期专用，不进构建）
+
+### 复核
+
+| 检查项 | 结果 |
+|---|---|
+| 历史修复保留（`fAggOuter` / `tierOkFinal` / `margin(8f)`） | ✅ 均在 |
+| 接口静态方法 / short 装箱 | ✅ 无 |
 ## v4.0 — 2026-11-29（开发者工具预装 + 区块部队管理）
 
 ### 变更
