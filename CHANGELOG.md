@@ -3,6 +3,28 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v4.0 — 2026-11-29（开发者工具预装 + 区块部队管理）
+
+### 变更
+
+| 模块 | 说明 |
+|---|---|
+| 开发工具预装 | 新增 `DevToolsModBundler`：首次启动把「Serpulo 开发者与 QA 测试 Mod」以 **未启用** 状态预装进 mods 目录（zip 以 base64 内嵌在 Java 源码里，无需额外资源） |
+| Mods 接入 | `Mods.java` 增加一处 `[DEV_ONLY]` 调用 |
+| 部队管理 | `PlanetDialog` 在区块丢失时清理空运相关数据（+10） |
+| 版本显示 | `Version` → `v4`，`MenuFragment` 版本文案微调 |
+
+### 未合并内容
+
+- `_DEV_ONLY_DELETE_BEFORE_RELEASE/`：开发期专用脚本与 mod 源码，不属于构建产物（发布前本就该删）
+
+### 复核
+
+| 检查项 | 结果 |
+|---|---|
+| 历史修复是否保留（`fAggOuter` / `tierOkFinal` / `margin(8f)`） | ✅ 均在 |
+| `Comparator.comparing*` 等接口静态方法 | ✅ 无实际调用 |
+| `addLast(item.id)` | ✅ 无 |
 ## v3.9 — 2026-11-27（跨区块部队空运）
 
 ### 新增
