@@ -3,6 +3,34 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v4.0.4 — 2026-12-06（兵员发射台美术资源）
+
+### 新增资源
+
+`core/assets-raw/sprites/blocks/campaign/` 下新增 **93 张** PNG（三个发射台，各 31 张）：
+
+| 方块（代码内部名） | 尺寸 | 文件 |
+|---|---|---|
+| `low-troop-launch-pad` | 96×96 | 基础 / `-full` / `-charge`(发光) / `-charge0..9`(蓄能) / `-bay0..7`(待机循环) / `-cooldown0..9`(冷却) |
+| `high-troop-launch-pad` | 128×128 | 同上 |
+| `special-troop-launch-pad` | 160×160 | 同上 |
+
+### 命名映射说明
+
+上游美术按 `basic` / `advanced` 命名并按 `start` / `run` / `stop` 命名动画段，与代码接口不一致，导入时做了映射：
+
+| 提供文件 | 导入为 |
+|---|---|
+| `basic-*` | `low-troop-launch-pad*`（方块注册名是 low，非 basic） |
+| `advanced-*` | `high-troop-launch-pad*` |
+| `-start0..9` | `-charge0..9`（蓄能阶段） |
+| `-run0..7` | `-bay0..7`（待机循环） |
+| `-stop0..9` | `-cooldown0..9`（冷却阶段） |
+| `-glow` | `-charge`（单张加色发光层） |
+| `-idle` | 未导入（代码无 idle 字段，基础贴图已覆盖） |
+| `-full` | `-full` |
+
+> 代码中 `-launch*`（起飞）序列暂无美术，该阶段回退为「基础贴图 + 飞行舱」。
 ## v4.0.3 — 2026-12-05（空运发射台 UI 与逻辑清理）
 
 ### 变更
