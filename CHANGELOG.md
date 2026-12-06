@@ -3,6 +3,26 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v4.0.3 — 2026-12-05（空运发射台 UI 与逻辑清理）
+
+### 变更
+
+| 模块 | 说明 |
+|---|---|
+| 空运发射台 | `TroopLaunchPad` 界面与逻辑重构（+239/−164），状态文案简化 |
+| 星球界面 | `PlanetDialog` 移除多余的航线清除 / 发射按钮（+47/−75） |
+| 开发工具 | `DevToolsModBundler` 内嵌 mod 更新，dev overlay 管理重构 |
+
+### 未合并内容
+
+- `_DEV_ONLY_DELETE_BEFORE_RELEASE/`（开发期专用）
+
+### 复核
+
+| 检查项 | 结果 |
+|---|---|
+| 历史修复保留（`fAggOuter` / `tierOkFinal` / `margin(8f)`） | ✅ 均在 |
+| 接口静态方法 / short 装箱 | ✅ 无 |
 ## v4.0.2 — 2026-11-29（Ground Zero 与区块发射逻辑重构）
 
 ### 变更
