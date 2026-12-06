@@ -3,6 +3,28 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v4.0.5 — 2026-12-06（兵员发射台起飞动画）
+
+### 新增资源
+
+`core/assets-raw/sprites/blocks/campaign/` 新增 **51 张**：
+
+| 类型 | 数量 | 说明 |
+|---|---|---|
+| `<block>-launch0..15.png` | 每方块 16 张 | 起飞序列（对应 `launchFrames`） |
+| `<block>-pod.png` | 每方块 1 张 | 飞行舱贴图（对应 `podRegion`） |
+
+覆盖三个方块：`low-troop-launch-pad` / `high-troop-launch-pad` / `special-troop-launch-pad`。
+
+### 命名映射
+
+| 提供文件 | 导入为 |
+|---|---|
+| `basic-*-launch{N}` | `low-troop-launch-pad-launch{N}` |
+| `advanced-*-launch{N}` | `high-troop-launch-pad-launch{N}` |
+| `*-pod.png` | `<block>-pod.png` |
+
+> 至此 `TroopLaunchPad` 的四段动画（`-bay` / `-charge` / `-launch` / `-cooldown`）全部有美术，起飞阶段不再回退到飞行舱占位图。
 ## v4.0.4 — 2026-12-06（兵员发射台美术资源）
 
 ### 新增资源
