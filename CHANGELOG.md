@@ -3,6 +3,35 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v4.2 — 2026-12-06（核心less区块状态 + 大量底层重构）
+
+### 变更
+
+| 模块 | 说明 |
+|---|---|
+| 无核心区块 | `Sector` / `Planet` / `Logic` 用单位存在性追踪无核心区块状态 |
+| 建筑重构 | `ConstructBlock` 大幅调整（+227/−18） |
+| 教程覆盖 | `HintsFragment` Ground Zero 规则细化 + 手动覆盖（+127） |
+| 星球界面 | `PlanetDialog`(+438/−108) |
+| 空运系统 | `SectorTroopAirliftManager`(+181/−35)、`TroopLaunchPad`(+25/−12) |
+| 战略层 | `GlobalStrategyManager` / `SectorProfileCompiler` / `PlanetNetworkSolver` / `StrategySimulationEngine` 等 |
+| 开发工具 | `DevToolsModBundler` 内嵌 mod 更新 |
+
+### 装包侧修复：动画帧命名（重要）
+
+`TroopAirliftAssets.loadFrameSequence()` 拼键方式为 `basePrefix + "-" + i`（**数字前有连字符**），
+而 v4.0.4/4.0.5 导入的兵员发射台动画用的是 `-bay0`（无连字符）→ 扫描在索引 0 就中断，**四段动画全部失效**。
+
+本版已把 132 个动画帧重命名为代码要求的格式：
+
+| 旧（失效） | 新（生效） |
+|---|---|
+| `<block>-bay0..7` | `<block>-bay-0..7` |
+| `<block>-charge0..9` | `<block>-charge-0..9` |
+| `<block>-launch0..15` | `<block>-launch-0..15` |
+| `<block>-cooldown0..9` | `<block>-cooldown-0..9` |
+
+> 区块电力枢纽（`surge-sector-power-hub-start0/sub-run0/...`）用的是它自己的扫描器，兼容无连字符写法，未受影响。
 ## v4.0.5 — 2026-12-06（兵员发射台起飞动画）
 
 ### 新增资源
