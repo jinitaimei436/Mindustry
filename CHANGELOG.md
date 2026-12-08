@@ -3,6 +3,29 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v4.6 — 2026-12-08（战术 AI 性能优化 + 调试工具）
+
+### 性能
+
+| 模块 | 变化 |
+|---|---|
+| 战场网格 `TacticalFieldGrid` | 热路径数学重写，减少每帧运算 |
+| 世界扫描 `TacticalWorldScanner` | 分片扫描重构（+264/−130），降低峰值开销 |
+| 集火选择 `TacticalFocusFireSelector` | 扫描逻辑优化，零分配 |
+| 单位控制 `TacticalUnitAI` | 每帧路径收敛、目标校验精简 |
+| 战区指挥 `EnemyTheaterCommander` | 评估与编队流程整理（+115/−60） |
+| `World` / `ConstructBlock` | 配套修正（+96/−37、+7/−3） |
+
+### 新增：战术 AI 可视化调试
+
+- `ai/tactical/TacticalAIDebugRenderer`：绘制编队、集结点、寻路结果、威胁热区
+- `ui/fragments/TacticalAIDebugFragment`：设置里可开关的调试面板
+
+### 其他
+
+- `Version.forkVersion` = v4.6
+- 交接文档更新为 `docs/AI交接文档_v4.6.md`
+
 ## v4.5 — 2026-12-08（战术 AI M1–M4 + 单位上限对齐）
 
 ### 新增：实验性战术 AI（赛普罗）
