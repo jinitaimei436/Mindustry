@@ -3,6 +3,37 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v4.5 — 2026-12-08（战术 AI M1–M4 + 单位上限对齐）
+
+### 新增：实验性战术 AI（赛普罗）
+
+| 层 | 文件 | 说明 |
+|---|---|---|
+| L1 感知 | TacticalFieldGrid / TacticalWorldScanner | 4×4 降采样战场网格，分帧扫描，零 GC |
+| L2 寻路 | TacticalPathSolver | 粗网格加权 A*，全局每帧 1 次 |
+| L3 指挥 | EnemyTheaterCommander / EnemySquad / TacticalDoctrinePolicy / TacticalStrategyPolicy | 战区指挥官、编队、战术条令 |
+| L4 微操 | TacticalUnitAI / TacticalMicroPolicy / TacticalFocusFireSelector / TacticalUnitProfile / TacticalDomain | 白名单接管单位，集火与微操策略 |
+| 枢纽 | TacticalAIControllerHub | 生命周期、开关、控制器包装 |
+
+默认关闭，规则开关 `rules.experimentalTacticalAi`，可在战役规则 / 设置中启用。
+
+### 平衡
+
+| 项目 | 原 → 新 |
+|---|---|
+| 核心单位上限 core-shard / core-foundation / core-nucleus | 8/16/24 → **20/30/40**（与指挥点容量对齐） |
+| 跨区传送接收端科研 | 减半（v4.2.1 已合入，本版沿用） |
+
+### 其他
+
+- `Version.forkVersion` = v4.5
+- 补入 v4.2 合并时漏掉的 `ConstructBlockDiminishingReturnsTests`
+- `SettingsMenuDialog` / `CampaignRulesDialog` 增加战术 AI 开关
+
+### 说明
+
+本版由装包侧全量同步 `mindustry-src` 至 `ebd95725`，不再逐文件挑选。
+
 ## v4.2.1 — 2026-12-07（跨区传送接收端科研减半）
 
 ### 变更
