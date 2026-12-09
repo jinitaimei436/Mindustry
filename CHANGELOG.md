@@ -3,6 +3,33 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v5.0 — 2026-12-09（全局性能优化 + 包名版本化）
+
+### 性能优化（新增三个优化器）
+
+| 模块 | 文件 | 作用 |
+|---|---|---|
+| 逻辑层 | `core/LogicOptimizer` + `LogicOptimizationPolicy` | 逻辑帧耗时热点收敛 |
+| 状态层 | `core/StateOptimizer` + `StateOptimizationPolicy` | 状态更新与分配优化 |
+| 渲染层 | `graphics/RenderOptimizer` + `RenderOptimizationPolicy` | 渲染路径优化 |
+
+配套改动覆盖：`BlockRenderer`、`LightRenderer`、`Lod`、`Conveyor`、`Drill`、`GenericCrafter`、
+`Turret`、`LiquidTurret`、`PowerNode`、`MendProjector`、`Teams`、`FogControl`、`GlobalStrategyManager`。
+
+### 构建
+
+| 项目 | 说明 |
+|---|---|
+| 包名 | `io.anuke.mindustry.v50`（按版本号自动后缀，可与旧版本共存） |
+| 桌面名 | Mindustry v5.0 |
+| 关闭后缀 | 构建时加 `-PnoPkgSuffix` 可产出行原包名 APK |
+
+### 其他
+
+- `Version.forkVersion` = v5.0，交接文档更新为 `docs/AI交接文档_v5.0.md`
+- 设置菜单新增优化相关开关
+- 新增测试：`LogicOptimizationPolicyTests` / `StateOptimizationPolicyTests` / `RenderOptimizationPolicyTests`
+
 ## v4.6 — 2026-12-08（战术 AI 性能优化 + 调试工具）
 
 ### 性能

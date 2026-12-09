@@ -125,6 +125,8 @@ public class NetClient implements ApplicationListener{
 
         net.handleClient(Disconnect.class, packet -> {
             MultiSectorCoordinator.get().reset();
+            LogicOptimizer.onSessionReset();
+            StateOptimizer.onSessionReset();
             if(quietReset) return;
 
             connecting = false;
@@ -217,6 +219,8 @@ public class NetClient implements ApplicationListener{
         });
 
         MultiSectorCoordinator.get().init();
+        LogicOptimizer.registerClientNet();
+        StateOptimizer.registerClientNet();
     }
 
     public void addPacketHandler(String type, Cons<String> handler){
@@ -726,7 +730,11 @@ public class NetClient implements ApplicationListener{
         connecting = false;
         ui.join.hide();
         net.setClientLoaded(true);
-        Core.app.post(Call::connectConfirm);
+        Core.app.post(() -> {
+            Call.connectConfirm();
+            LogicOptimizer.reportLocalModeToServer();
+            StateOptimizer.reportLocalModeToServer();
+        });
         Time.runTask(40f, platform::updateRPC);
         Core.app.post(ui.loadfrag::hide);
         lastSnapshotTimestamp = Time.millis();
@@ -757,6 +765,8 @@ public class NetClient implements ApplicationListener{
         connecting = false;
         net.disconnect();
         MultiSectorCoordinator.get().reset();
+        LogicOptimizer.onSessionReset();
+        StateOptimizer.onSessionReset();
     }
 
     /** Disconnects, causing no further changes or reset.*/
@@ -765,6 +775,8 @@ public class NetClient implements ApplicationListener{
         quiet = quietReset = true;
         net.disconnect();
         MultiSectorCoordinator.get().reset();
+        LogicOptimizer.onSessionReset();
+        StateOptimizer.onSessionReset();
     }
 
     /** When set, any disconnects will be ignored and no dialogs will be shown. */
