@@ -3,6 +3,26 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v5.0.1 — 2026-12-09（修复：Seq 直接访问越界）
+
+### 修复
+
+上游 `1791c04b`：把直接访问 `Seq.items[]` 的写法换成安全的 `get()`，避免越界/空指针。
+
+| 文件 | 变化 |
+|---|---|
+| `core/LogicOptimizer.java` | +17/−9 |
+| `core/StateOptimizer.java` | +12/−4 |
+| `ai/BaseBuilderAI.java` | 1 处 |
+| `ai/ControlPathfinder.java` | 3 处 |
+| `core/NetClient.java` / `NetServer.java` | 各 2 处 |
+| `game/Teams.java` / `game/strategy/GlobalStrategyManager.java` | 各 1 处 |
+
+### 构建
+
+- 包名 `io.anuke.mindustry.v501`，桌面名 `Mindustry v5.0.1`
+- 与 v5.0、v4.6、原版均可共存
+
 ## v5.0 — 2026-12-09（全局性能优化 + 包名版本化）
 
 ### 性能优化（新增三个优化器）
