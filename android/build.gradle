@@ -59,7 +59,12 @@ android{
         Integer vcode = props['androidBuildCode']?.toInteger() ?: 1
         def versionNameResult = "$versionNumber-$versionType-${getBuildVersion().replace(" ", "-")}"
 
-        applicationId "io.anuke.mindustry"
+        // 装包侧：每个版本使用独立 applicationId，使多个版本可共存安装
+        // （用 -PnoPkgSuffix 可关闭，产出与原版相同包名的 APK）
+        def forkVersion = new File(rootDir, "VERSION").exists() ? new File(rootDir, "VERSION").text.trim() : "dev"
+        def pkgSuffix = project.hasProperty("noPkgSuffix") ? "" : ".v" + forkVersion.replaceAll("[^0-9a-zA-Z]", "")
+        applicationId "io.anuke.mindustry" + pkgSuffix
+        resValue "string", "app_name", "Mindustry v" + forkVersion
         minSdkVersion 21
         targetSdkVersion 36
 

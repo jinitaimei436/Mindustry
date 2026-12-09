@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Mindustry</string>
+    <!-- app_name 由 android/build.gradle 的 resValue 生成（带版本号），勿在此写死 -->
 </resources>
