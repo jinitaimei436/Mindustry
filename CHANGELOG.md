@@ -3,6 +3,37 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v5.0.2 — 2026-12-10（多核并行架构：渲染剔除 / 战术 AI / 战略结算）
+
+### 新增：并行调度框架
+
+| 文件 | 作用 |
+|---|---|
+| `core/parallel/ParallelExecutorEngine` | 工作线程池与任务调度（+649） |
+| `core/parallel/ParallelFrameScheduler` | 帧内任务切分与提交时机 |
+| `core/parallel/ParallelConfigPolicy` / `ParallelTargetSolver` | 并行度与目标核选择 |
+| `core/parallel/ParallelWorldSnapshot` | 并行只读世界快照（避免跨线程锁） |
+| `core/parallel/ThreadScratch` / `TeamTreeParallelPlanner` | 每线程暂存、并行索引规划 |
+
+### 并行化的模块
+
+| 模块 | 变化 |
+|---|---|
+| 方块渲染 | `BlockRenderer` 四叉树剔除并行化（+287/−39），`ParallelBlockCullPlanner` |
+| 实体绘制 | `ParallelDrawCuller` / `ParallelDrawCullCore` 并行剔除（Groups.draw） |
+| 光照 | `LightRenderer` 并行批次（+183/−5），`ParallelLightBatchCore` |
+| 战术 AI | 扫描与寻路异步化：`TacticalAsyncScanSnapshot`、`TacticalPathSolver`(+206)、`TacticalWorldScanner`(+213) |
+| 战略结算 | `StrategyAsyncSolver`（+353）、`GlobalStrategyManager`(+396) |
+| 炮塔/修理 | `Turret`(+92)、`RepairTurret`(+40) 索敌并行 |
+
+### 其他
+
+- 新增多核规划文档 `core/src/multicore_plan/`（5 篇：调度框架、三阶段实施、联机确定性矩阵）
+- 设置菜单新增并行相关开关
+- 包名 `io.anuke.mindustry.v502`，桌面名 `Mindustry v5.0.2`
+
+> 注意：`Version.forkVersion` 仍是 `v5.0`（上游未同步 bump），本仓库以 `VERSION` 为准。
+
 ## v5.0.1 — 2026-12-09（修复：Seq 直接访问越界）
 
 ### 修复
