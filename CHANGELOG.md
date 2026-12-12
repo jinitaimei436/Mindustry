@@ -3,6 +3,33 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v5.0.3 — 2026-12-12（细化性能剖析工具）
+
+### 新增：`PerfDetailProfiler`
+
+在原有 `PerfCounter` 之上增加二级计时，用于定位 `stateUpdate`/`render` 内部的真实开销：
+
+| 接入点 | 说明 |
+|---|---|
+| `Logic` (+62) | 细分状态更新各阶段 |
+| `Renderer` (+16) | 细分绘制阶段 |
+| `Universe` (+7) | 全球化结算单独计时 |
+| `LightRenderer` (+4) | 光照批次计时 |
+| `PerformanceFragment` (+163/−14) | 面板展示细分条目 |
+| `ClientLauncher` (+2) | 生命周期挂钩 |
+
+另外调整了 `ParallelTargetSolver`（+68/−69）与 `ParallelWorldSnapshot`。
+
+### 用法
+
+设置里打开「显示性能」后，面板会多出细分条目；用于判断 `stateUpdate`（上一版实测 25 ms）
+到底花在 `universe.updateGlobal` / `universe.update` / `teams.updateTeamStats` / `fogControl` / `sector.info` 哪一项。
+
+### 构建
+
+- 包名 `io.anuke.mindustry.v503`，桌面名 `Mindustry v5.0.3`
+- 可与 v5.0.2 / v5.0.1 / 原版共存
+
 ## v5.0.2 — 2026-12-10（多核并行架构：渲染剔除 / 战术 AI / 战略结算）
 
 ### 新增：并行调度框架
