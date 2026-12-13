@@ -3,6 +3,42 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v5.1 — 2026-12-13（移除 StateOptimizer 与并行求解器，回到轻量结构）
+
+### 删除（18 个文件）
+
+| 模块 | 说明 |
+|---|---|
+| `core/StateOptimizer` + `StateOptimizationPolicy` | 状态层优化器整套移除 |
+| `core/parallel/ParallelTargetSolver` + `Core` | 炮塔/修理索敌并行求解器 |
+| `core/parallel/ParallelWorldSnapshot` + `Data` | 并行只读世界快照 |
+| `core/parallel/TeamTreeParallelPlanner` / `ThreadScratch` | 并行索引规划与线程暂存 |
+| `graphics/ParallelBlockCullPlanner` / `ParallelDrawCuller` / `ParallelDrawCullCore` / `ParallelLightBatchCore` | 渲染并行剔除与光照批处理 |
+| 对应 6 个测试类 | — |
+
+### 保留
+
+- `PerfDetailProfiler`（v5.0.3 的细分剖析）
+- `core/parallel/` 仅剩 `ParallelConfigPolicy` / `ParallelExecutorEngine` / `ParallelFrameScheduler` 三个骨架文件
+- 战术 AI 异步扫描与战略异步求解（未受影响）
+
+### 其他
+
+| 文件 | 变化 |
+|---|---|
+| `LogicOptimizer` / `LogicOptimizationPolicy` | 大幅精简（−283 / −290） |
+| `Logic` / `NetClient` / `NetServer` | 去掉优化器与快照相关调用 |
+| `ControlPathfinder` | −47 |
+| `BuildingComp` | +68/−24 |
+| `FogControl` | +17/−41 |
+| `Fires` | +13 |
+| `Version.forkVersion` | **v5.1** |
+
+### 构建
+
+- 包名 `io.anuke.mindustry.v51`，桌面名 `Mindustry v5.1`
+- 可与 v5.0.x / 原版共存
+
 ## v5.0.3 — 2026-12-12（细化性能剖析工具）
 
 ### 新增：`PerfDetailProfiler`
