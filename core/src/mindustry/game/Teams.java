@@ -7,6 +7,7 @@ import arc.struct.Queue;
 import arc.struct.*;
 import arc.util.*;
 import mindustry.*;
+import mindustry.core.World;
 import mindustry.ai.*;
 import mindustry.annotations.Annotations.*;
 import mindustry.gen.*;
