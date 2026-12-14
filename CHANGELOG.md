@@ -3,6 +3,33 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v5.1.1 — 2026-12-14（补齐导入 + 渲染剖析增强）
+
+### 修复（上游 4ddf602）
+
+| 文件 | 修法 |
+|---|---|
+| `game/Teams.java` | 补 `import mindustry.core.World;` |
+| `world/blocks/distribution/DirectionLiquidBridge.java` | 补静态导入（`tilesize`） |
+| `world/blocks/distribution/Junction.java` / `power/PowerNode.java` | 补齐依赖导入 |
+
+> 装包侧 v5.1 已临时打过前两处补丁，本版由上游正式修复覆盖，补丁退役。
+
+### 性能剖析增强（上游 62c823a）
+
+| 文件 | 变化 |
+|---|---|
+| `core/PerfDetailProfiler.java` | +266，新增更多细分类目 |
+| `core/Renderer.java` | +101/−19，渲染阶段细分 |
+| `graphics/BlockRenderer.java` | +35 |
+| `graphics/Lod.java` / `RenderOptimizationPolicy` | 小幅调整 |
+| `ui/fragments/PerformanceFragment.java` | +19/−2，面板展示新条目 |
+| `core/Logic.java` | +14/−4 |
+
+### 构建
+
+- 包名 `io.anuke.mindustry.v511`，桌面名 `Mindustry v5.1.1`
+
 ## v5.1 — 2026-12-13（移除 StateOptimizer 与并行求解器，回到轻量结构）
 
 ### 删除（18 个文件）
