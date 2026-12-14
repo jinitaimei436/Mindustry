@@ -3,6 +3,27 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v5.1.2 — 2026-12-14（方块绘制缓存优化）
+
+上游 `730ad815`「perf: optimize rendering performance with cached block draws」：
+
+| 文件 | 变化 | 说明 |
+|---|---|---|
+| `world/draw/DrawTurret.java` | +40/−4 | 炮塔绘制缓存 |
+| `world/blocks/defense/turrets/Turret.java` | +23 | 与上配套 |
+| `graphics/RenderOptimizationPolicy.java` | +42/−1 | 新增缓存策略判定 |
+| `graphics/RenderOptimizer.java` | +12 | 缓存接口 |
+| `entities/part/RegionPart.java` | +5/−3 | 部件绘制微调 |
+| `LandingPad` / `ForceProjector` / `OverdriveProjector` / `ItemBridge` | 各 +5~16 | 接入缓存路径 |
+| `RenderOptimizationPolicyTests.java` | +41 | 覆盖新策略 |
+
+目标是把重复的方块绘制结果缓存起来，减少每帧的绘制准备开销。
+
+### 构建
+
+- 包名 `io.anuke.mindustry.v512`，桌面名 `Mindustry v5.1.2`
+- 本次无文件删除，`core/src` 全量一致
+
 ## v5.1.1 — 2026-12-14（补齐导入 + 渲染剖析增强）
 
 ### 修复（上游 4ddf602）
