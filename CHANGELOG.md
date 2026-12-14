@@ -3,6 +3,45 @@
 > 本仓库 = 可构建的 Mindustry 分支，用于产出可安装的 APK。
 > 纯源码（仅供 AI 阅读）在 [mindustry-src](https://github.com/jinitaimei436/mindustry-src)。
 
+## v5.5 — 2026-12-14（战术 AI v2：高级条令与动态编组）
+
+上游 `e2455298`「feat(ai): upgrade tactical AI to v2 with advanced doctrines and dynamic grouping」。
+版本号由上游直接跳到 **v5.5**（`Version.forkVersion = v5.5`）。
+
+### 战术 AI v2（改动最大）
+
+| 文件 | 变化 |
+|---|---|
+| `ai/tactical/EnemyTheaterCommander.java` | +791/−111，战区指挥重构 |
+| `ai/tactical/TacticalFieldGrid.java` | +701/−2，战场网格扩展 |
+| `ai/tactical/TacticalUnitAI.java` | +640/−79，单位控制 |
+| `ai/tactical/TacticalDoctrinePolicy.java` | +276/−20，条令 |
+| `ai/tactical/TacticalStrategyPolicy.java` | +265/−2，战略策略 |
+| `ai/tactical/TacticalWorldScanner.java` | +216/−100 |
+| `ai/tactical/TacticalMicroPolicy.java` | +206/−4，微操 |
+| `ai/tactical/TacticalFocusFireSelector.java` | +197/−25，集火 |
+| `ai/tactical/EnemySquad.java` | +170/−22，编队 |
+| `ai/tactical/TacticalAIDebugRenderer.java` | +222/−50，调试可视化 |
+| `TacticalAIControllerHub` / `TacticalPathSolver` / `TacticalAIDebugFragment` | 配套调整 |
+
+### 渲染与性能
+
+| 文件 | 变化 |
+|---|---|
+| `graphics/RenderOptimizationPolicy.java` | +129/−48 |
+| `graphics/BlockRenderer.java` | +71/−26 |
+| `graphics/RenderOptimizer.java` | +26/−10 |
+| `graphics/LightRenderer.java` | +3/−2 |
+| `core/LogicOptimizationPolicy.java` | +63/−8 |
+| `core/LogicOptimizer.java` | +20 |
+| `world/blocks/campaign/LandingPad.java` | +65/−1 |
+| `entities/comp/BuildingComp.java` | +23 |
+
+### 构建
+
+- 包名 `io.anuke.mindustry.v55`，桌面名 `Mindustry v5.5`
+- 本次无文件删除，`core/src` 全量一致
+
 ## v5.1.2 — 2026-12-14（方块绘制缓存优化）
 
 上游 `730ad815`「perf: optimize rendering performance with cached block draws」：
